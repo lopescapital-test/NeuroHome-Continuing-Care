@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroHome Continuing Care — v4.3 Final</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-card: #f8f9fb;
+  --bg-elevated: #f0f2f6;
+  --border: #e2e5eb;
+  --border-light: #d0d5dd;
+  --text-primary: #1a1d23;
+  --text-secondary: #5a6270;
+  --text-muted: #8891a0;
+
+  --lifelong: #6d28d9;
+  --lifelong-bg: rgba(109,40,217,0.06);
+  --lifelong-border: rgba(109,40,217,0.22);
+
+  --hold: #0d9488;
+  --hold-bg: rgba(13,148,136,0.06);
+  --hold-border: rgba(13,148,136,0.22);
+
+  --progress: #d97706;
+  --progress-bg: rgba(217,119,6,0.06);
+  --progress-border: rgba(217,119,6,0.22);
+
+  --accelerate: #dc2626;
+  --accelerate-bg: rgba(220,38,38,0.06);
+  --accelerate-border: rgba(220,38,38,0.22);
+
+  --accent: #0891b2;
+  --gold: #d97706;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text-primary); font-family:'DM Sans',sans-serif; line-height:1.6; overflow-x:hidden; }
+
+.container { max-width:1320px; margin:0 auto; padding:0 40px; }
+
+/* Header */
+.header { padding:60px 0 40px; border-bottom:1px solid var(--border); }
+.header-inner { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; }
+.header h1 {
+  font-family:'Playfair Display',serif;
+  font-size:42px; font-weight:700; letter-spacing:-0.5px;
+}
+.header .subtitle { color:var(--text-secondary); font-size:14px; margin-top:6px; letter-spacing:0.5px; }
+.header .badge {
+  background:var(--bg-elevated); border:1px solid var(--border);
+  padding:8px 16px; border-radius:8px; font-size:12px; color:var(--text-secondary);
+  letter-spacing:0.5px; text-transform:uppercase;
+}
+
+/* Section labels */
+.section-label {
+  font-size:11px; text-transform:uppercase; letter-spacing:1.5px;
+  color:var(--text-muted); font-weight:600; margin-bottom:12px;
+}
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:32px; font-weight:700; margin-bottom:8px; letter-spacing:-0.3px;
+}
+.section-desc { color:var(--text-secondary); font-size:15px; max-width:780px; margin-bottom:40px; }
+
+main { padding:56px 0 100px; }
+
+/* Executive summary */
+.exec-summary {
+  background:linear-gradient(135deg, rgba(8,145,178,0.06), rgba(8,145,178,0.01));
+  border:1px solid rgba(8,145,178,0.2);
+  border-radius:18px; padding:40px; margin-bottom:64px;
+}
+.exec-summary .es-tag {
+  font-size:11px; text-transform:uppercase; letter-spacing:1.5px;
+  color:var(--accent); font-weight:700; margin-bottom:12px;
+}
+.exec-summary h2 {
+  font-family:'Playfair Display',serif; font-size:26px; font-weight:600;
+  margin-bottom:14px; letter-spacing:-0.3px;
+}
+.exec-summary p { font-size:14px; color:var(--text-secondary); line-height:1.75; max-width:920px; }
+.exec-summary p + p { margin-top:12px; }
+
+.exec-stats {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:28px;
+  padding-top:28px; border-top:1px solid rgba(8,145,178,0.18);
+}
+@media (max-width:980px) { .exec-stats { grid-template-columns:repeat(2,1fr); } }
+.exec-stat { }
+.exec-stat .es-label {
+  font-size:10px; text-transform:uppercase; letter-spacing:1.2px;
+  color:var(--text-muted); font-weight:700; margin-bottom:4px;
+}
+.exec-stat .es-value {
+  font-family:'Playfair Display',serif; font-size:24px; font-weight:700;
+  letter-spacing:-0.3px; color:var(--text-primary);
+}
+.exec-stat .es-sub {
+  font-size:11px; color:var(--text-secondary); margin-top:2px;
+}
+
+/* Frame block */
+.frame-block {
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:16px; padding:36px; margin-bottom:56px;
+}
+.frame-block h2 {
+  font-family:'Playfair Display',serif; font-size:22px; font-weight:600; margin-bottom:14px;
+}
+.frame-block p { font-size:14px; color:var(--text-secondary); line-height:1.75; max-width:880px; }
+.frame-block p + p { margin-top:14px; }
+
+.axes-grid {
+  display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:28px;
+}
+@media (max-width:780px) { .axes-grid { grid-template-columns:1fr; } }
+.axis-card {
+  background:rgba(255,255,255,0.7); border:1px solid var(--border);
+  border-radius:12px; padding:22px;
+}
+.axis-card .axis-label {
+  font-size:10px; text-transform:uppercase; letter-spacing:1.5px;
+  color:var(--accent); font-weight:700; margin-bottom:6px;
+}
+.axis-card h3 {
+  font-family:'Playfair Display',serif; font-size:18px; font-weight:600; margin-bottom:10px;
+}
+.axis-card p { font-size:13px; color:var(--text-secondary); }
+
+/* Journey */
+.journey-block {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:16px; padding:40px; margin-bottom:56px;
+}
+.journey-block h3 {
+  font-family:'Playfair Display',serif; font-size:24px; font-weight:600; margin-bottom:8px;
+}
+.journey-block .block-desc { font-size:14px; color:var(--text-secondary); margin-bottom:32px; max-width:760px; }
+
+.journey-flow {
+  display:grid; grid-template-columns:repeat(5, 1fr); gap:12px;
+  align-items:stretch;
+}
+@media (max-width:980px) { .journey-flow { grid-template-columns:1fr; } }
+
+.journey-step {
+  background:var(--bg-elevated); border:1px solid var(--border);
+  border-radius:12px; padding:18px; position:relative;
+  display:flex; flex-direction:column;
+}
+.journey-step.intensive { border-top:3px solid var(--accent); }
+.journey-step.acc-care { border-top:3px solid var(--accelerate); }
+.journey-step.prog-care { border-top:3px solid var(--progress); }
+.journey-step.hold-care { border-top:3px solid var(--hold); }
+.journey-step.lifelong { border-top:3px solid var(--lifelong); background:var(--lifelong-bg); }
+
+.journey-step .js-tag {
+  font-size:10px; text-transform:uppercase; letter-spacing:1.2px;
+  font-weight:700; margin-bottom:6px;
+}
+.journey-step.intensive .js-tag { color:var(--accent); }
+.journey-step.acc-care .js-tag { color:var(--accelerate); }
+.journey-step.prog-care .js-tag { color:var(--progress); }
+.journey-step.hold-care .js-tag { color:var(--hold); }
+.journey-step.lifelong .js-tag { color:var(--lifelong); }
+
+.journey-step .js-name {
+  font-family:'Playfair Display',serif; font-size:16px; font-weight:700; margin-bottom:6px;
+}
+.journey-step .js-duration {
+  font-size:12px; color:var(--text-muted); margin-bottom:10px; font-weight:600;
+}
+.journey-step .js-price {
+  font-size:14px; color:var(--text-primary); font-weight:700; margin-bottom:8px;
+}
+.journey-step .js-desc { font-size:12px; color:var(--text-secondary); line-height:1.55; }
+
+/* Section header band */
+.section-header-band {
+  display:flex; justify-content:space-between; align-items:flex-end;
+  margin-bottom:28px; flex-wrap:wrap; gap:16px;
+}
+.section-header-band .left .section-title { margin-bottom:6px; }
+.section-header-band .right { font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1.2px; font-weight:600; }
+
+/* Summary tier cards */
+.summary-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:48px;
+}
+@media (max-width:980px) { .summary-grid { grid-template-columns:1fr; } }
+.summary-card {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:16px; padding:32px; position:relative; overflow:hidden;
+  transition:all 0.4s;
+}
+.summary-card:hover { transform:translateY(-4px); box-shadow:0 12px 36px rgba(0,0,0,0.06); }
+.summary-card.hold { border-top:3px solid var(--hold); }
+.summary-card.progress { border-top:3px solid var(--progress); }
+.summary-card.accelerate { border-top:3px solid var(--accelerate); }
+
+.summary-card .tier-label {
+  font-size:11px; text-transform:uppercase; letter-spacing:1.5px;
+  font-weight:700; margin-bottom:6px;
+}
+.summary-card.hold .tier-label { color:var(--hold); }
+.summary-card.progress .tier-label { color:var(--progress); }
+.summary-card.accelerate .tier-label { color:var(--accelerate); }
+
+.summary-card .tier-name {
+  font-family:'Playfair Display',serif;
+  font-size:28px; font-weight:700; margin-bottom:6px;
+}
+.summary-card .tier-tag {
+  font-size:13px; color:var(--text-secondary); font-style:italic; margin-bottom:18px;
+}
+.summary-card .price {
+  font-size:42px; font-weight:800; letter-spacing:-1px;
+}
+.summary-card .price-sub {
+  font-size:13px; color:var(--text-muted); margin-top:2px;
+}
+.summary-card .divider { height:1px; background:var(--border); margin:22px 0; }
+.summary-card .stat-row {
+  display:flex; justify-content:space-between; padding:6px 0; font-size:13px;
+}
+.summary-card .stat-row .label { color:var(--text-secondary); }
+.summary-card .stat-row .value { font-weight:600; }
+.summary-card .who-for {
+  font-size:12px; color:var(--text-muted); margin-top:18px; line-height:1.6;
+  padding-top:14px; border-top:1px dashed var(--border);
+}
+
+/* Lifelong feature */
+.lifelong-feature {
+  background:linear-gradient(135deg, rgba(109,40,217,0.05), rgba(109,40,217,0.01));
+  border:1px solid var(--lifelong-border);
+  border-radius:20px; padding:48px; margin-bottom:56px; position:relative;
+}
+.lifelong-feature::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:4px;
+  background:var(--lifelong); border-radius:20px 20px 0 0;
+}
+.lifelong-feature .ll-tag {
+  font-size:11px; text-transform:uppercase; letter-spacing:1.5px;
+  color:var(--lifelong); font-weight:700; margin-bottom:8px;
+}
+.lifelong-feature h2 {
+  font-family:'Playfair Display',serif; font-size:36px; font-weight:700;
+  letter-spacing:-0.5px; margin-bottom:6px;
+}
+.lifelong-feature .ll-philosophy {
+  font-size:15px; color:var(--text-secondary); font-style:italic; margin-bottom:32px;
+}
+
+.ll-price-block {
+  background:rgba(255,255,255,0.7); border:1px solid var(--lifelong-border);
+  border-radius:14px; padding:24px; margin-bottom:32px;
+}
+.ll-price-block .ll-price {
+  font-size:44px; font-weight:800; color:var(--lifelong); letter-spacing:-1px;
+}
+.ll-price-block .ll-price-sub {
+  font-size:14px; color:var(--text-secondary); margin-top:4px;
+}
+
+/* Lifelong feature cards */
+.ll-features-grid {
+  display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; margin-bottom:32px;
+}
+@media (max-width:780px) { .ll-features-grid { grid-template-columns:1fr; } }
+.ll-feature-card {
+  background:rgba(255,255,255,0.7); border:1px solid var(--lifelong-border);
+  border-radius:14px; padding:28px;
+}
+.ll-feature-card.flagship { background:rgba(109,40,217,0.05); border:1.5px solid var(--lifelong); }
+.ll-feature-card .lf-tag {
+  font-size:10px; text-transform:uppercase; letter-spacing:1.5px;
+  color:var(--lifelong); font-weight:700; margin-bottom:8px;
+}
+.ll-feature-card.flagship .lf-tag::after { content:" · flagship"; }
+.ll-feature-card h4 {
+  font-family:'Playfair Display',serif; font-size:20px; font-weight:600; margin-bottom:10px;
+}
+.ll-feature-card p {
+  font-size:13px; color:var(--text-secondary); line-height:1.7; margin-bottom:12px;
+}
+.ll-feature-card .lf-mechanic {
+  font-size:12px; color:var(--text-muted); padding-top:12px;
+  border-top:1px dashed var(--border); line-height:1.6;
+}
+.ll-feature-card .lf-mechanic strong { color:var(--text-primary); font-weight:600; }
+
+.ll-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:32px;
+}
+@media (max-width:980px) { .ll-grid { grid-template-columns:1fr; } }
+.ll-section h3 {
+  font-family:'Playfair Display',serif; font-size:18px; font-weight:600; margin-bottom:14px;
+}
+
+/* Tier detail */
+.tier-detail {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:16px; padding:40px; margin-bottom:32px; position:relative;
+}
+.tier-detail.hold { border-left:3px solid var(--hold); }
+.tier-detail.progress { border-left:3px solid var(--progress); }
+.tier-detail.accelerate { border-left:3px solid var(--accelerate); }
+
+.tier-detail-header {
+  display:flex; justify-content:space-between; align-items:flex-start;
+  flex-wrap:wrap; gap:20px; margin-bottom:8px;
+}
+.tier-detail-header .tier-mini-label {
+  font-size:10px; text-transform:uppercase; letter-spacing:1.5px;
+  font-weight:700; margin-bottom:4px;
+}
+.tier-detail.hold .tier-mini-label { color:var(--hold); }
+.tier-detail.progress .tier-mini-label { color:var(--progress); }
+.tier-detail.accelerate .tier-mini-label { color:var(--accelerate); }
+
+.tier-detail h2 {
+  font-family:'Playfair Display',serif; font-size:30px; font-weight:700;
+}
+.tier-detail .tier-detail-sub {
+  font-size:14px; color:var(--text-secondary); margin-bottom:32px;
+  font-style:italic;
+}
+.tier-detail .price-tag {
+  font-size:32px; font-weight:800; letter-spacing:-0.8px; line-height:1;
+}
+.tier-detail.hold .price-tag { color:var(--hold); }
+.tier-detail.progress .price-tag { color:var(--progress); }
+.tier-detail.accelerate .price-tag { color:var(--accelerate); }
+.tier-detail .price-tag-sub { font-size:12px; color:var(--text-muted); margin-top:4px; }
+
+.detail-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:28px;
+}
+@media (max-width:980px) { .detail-grid { grid-template-columns:1fr; } }
+.detail-section h3 {
+  font-family:'Playfair Display',serif; font-size:18px; font-weight:600; margin-bottom:14px;
+}
+
+.data-table { width:100%; border-collapse:collapse; font-size:13px; }
+.data-table th {
+  text-align:left; padding:10px 14px; font-size:10px;
+  text-transform:uppercase; letter-spacing:1px; color:var(--text-muted);
+  font-weight:600; border-bottom:1px solid var(--border);
+}
+.data-table td {
+  padding:9px 14px; border-bottom:1px solid var(--border);
+  color:var(--text-secondary);
+}
+.data-table .num { text-align:right; font-variant-numeric:tabular-nums; }
+.data-table .row-total td {
+  font-weight:700; color:var(--text-primary);
+  border-top:2px solid var(--border-light);
+}
+.data-table .row-highlight td { background:rgba(0,0,0,0.018); }
+
+.margin-bar {
+  display:flex; height:36px; border-radius:8px; overflow:hidden; margin-top:16px;
+}
+.margin-bar .cogs {
+  background:#cbd5e1; display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:600; color:#475569;
+}
+.margin-bar .profit {
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:700; color:#fff;
+}
+.tier-detail.hold .margin-bar .profit { background:var(--hold); }
+.tier-detail.progress .margin-bar .profit { background:var(--progress); }
+.tier-detail.accelerate .margin-bar .profit { background:var(--accelerate); }
+.lifelong-feature .margin-bar .profit { background:var(--lifelong); }
+
+.margin-summary {
+  display:flex; justify-content:space-between; font-size:13px;
+  margin-top:14px; color:var(--text-secondary);
+}
+.margin-summary .margin-pct { font-weight:700; }
+.tier-detail.hold .margin-pct { color:var(--hold); }
+.tier-detail.progress .margin-pct { color:var(--progress); }
+.tier-detail.accelerate .margin-pct { color:var(--accelerate); }
+.lifelong-feature .margin-pct { color:var(--lifelong); }
+
+/* Comparison */
+.comparison-block {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:16px; padding:40px; margin-bottom:48px;
+}
+.comparison-block h3 {
+  font-family:'Playfair Display',serif; font-size:24px; font-weight:600; margin-bottom:8px;
+}
+.comparison-block .block-desc { font-size:14px; color:var(--text-secondary); margin-bottom:28px; max-width:760px; }
+
+.comp-table { width:100%; border-collapse:collapse; font-size:13px; }
+.comp-table th {
+  padding:14px 14px; font-size:11px; text-transform:uppercase; letter-spacing:1px;
+  color:var(--text-muted); font-weight:600; border-bottom:2px solid var(--border-light);
+  text-align:left;
+}
+.comp-table th.col-hold { color:var(--hold); }
+.comp-table th.col-progress { color:var(--progress); }
+.comp-table th.col-accelerate { color:var(--accelerate); }
+.comp-table th.col-lifelong { color:var(--lifelong); }
+.comp-table td {
+  padding:12px 14px; border-bottom:1px solid var(--border); font-size:13px;
+  color:var(--text-secondary);
+}
+.comp-table td.row-label {
+  font-weight:600; color:var(--text-primary); width:24%;
+}
+.comp-table tr.section-row td {
+  background:var(--bg-elevated); font-size:10px; text-transform:uppercase;
+  letter-spacing:1px; color:var(--text-muted); font-weight:700; padding:8px 14px;
+}
+
+/* LTV */
+.ltv-block {
+  background:linear-gradient(135deg, rgba(109,40,217,0.04), rgba(109,40,217,0.01));
+  border:1px solid var(--lifelong-border);
+  border-radius:16px; padding:40px; margin-bottom:48px;
+}
+.ltv-block h3 {
+  font-family:'Playfair Display',serif; font-size:24px; font-weight:600;
+  color:var(--lifelong); margin-bottom:8px;
+}
+.ltv-block .block-desc { font-size:14px; color:var(--text-secondary); margin-bottom:28px; max-width:760px; }
+
+.ltv-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:32px;
+}
+@media (max-width:980px) { .ltv-grid { grid-template-columns:1fr; } }
+.ltv-card {
+  background:rgba(255,255,255,0.7); border:1px solid var(--border);
+  border-radius:14px; padding:24px;
+}
+.ltv-card .ltv-label {
+  font-size:10px; text-transform:uppercase; letter-spacing:1.5px;
+  color:var(--text-muted); font-weight:700; margin-bottom:8px;
+}
+.ltv-card h4 {
+  font-family:'Playfair Display',serif; font-size:18px; font-weight:600; margin-bottom:14px;
+}
+.ltv-card .ltv-row {
+  display:flex; justify-content:space-between; padding:6px 0;
+  border-bottom:1px solid var(--border); font-size:12px; color:var(--text-secondary);
+}
+.ltv-card .ltv-row:last-of-type { border-bottom:none; }
+.ltv-card .ltv-row .num { font-weight:600; color:var(--text-primary); font-variant-numeric:tabular-nums; }
+.ltv-card .ltv-totals {
+  margin-top:14px; padding-top:14px; border-top:2px solid var(--border-light);
+  display:flex; justify-content:space-between;
+}
+.ltv-card .ltv-total-label { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); font-weight:600; }
+.ltv-card .ltv-total-value {
+  font-size:24px; font-weight:800; letter-spacing:-0.5px; color:var(--lifelong);
+  font-variant-numeric:tabular-nums;
+}
+
+/* Stress test */
+.stress-block {
+  background:rgba(255,255,255,0.6); border:1px dashed var(--border-light);
+  border-radius:14px; padding:28px; margin-top:24px;
+}
+.stress-block h4 {
+  font-family:'Playfair Display',serif; font-size:18px; font-weight:600; margin-bottom:8px;
+}
+.stress-block .sb-desc { font-size:13px; color:var(--text-secondary); margin-bottom:18px; max-width:720px; }
+
+/* Add-ons */
+.addons-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:24px;
+}
+@media (max-width:980px) { .addons-grid { grid-template-columns:1fr; } }
+.addon-card {
+  background:var(--bg-elevated); border:1px solid var(--border);
+  border-radius:12px; padding:24px;
+}
+.addon-card .addon-tag {
+  font-size:10px; text-transform:uppercase; letter-spacing:1.5px;
+  color:var(--accent); font-weight:700; margin-bottom:8px;
+}
+.addon-card h4 {
+  font-family:'Playfair Display',serif; font-size:18px; font-weight:600; margin-bottom:6px;
+}
+.addon-card .addon-price {
+  font-size:22px; font-weight:800; color:var(--text-primary); margin:8px 0 12px;
+}
+.addon-card p { font-size:13px; color:var(--text-secondary); }
+
+/* Movement */
+.movement-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px;
+}
+@media (max-width:980px) { .movement-grid { grid-template-columns:1fr; } }
+.movement-card {
+  background:var(--bg-elevated); border:1px solid var(--border);
+  border-radius:10px; padding:22px;
+}
+.movement-card .mv-label {
+  font-size:10px; text-transform:uppercase; letter-spacing:1.5px;
+  font-weight:700; margin-bottom:10px;
+}
+.movement-card.up .mv-label { color:var(--accelerate); }
+.movement-card.steady .mv-label { color:var(--accent); }
+.movement-card.down .mv-label { color:var(--lifelong); }
+.movement-card h5 {
+  font-family:'Playfair Display',serif; font-size:15px; font-weight:600; margin-bottom:8px;
+}
+.movement-card p { font-size:13px; color:var(--text-secondary); line-height:1.65; margin-bottom:8px; }
+.movement-card .triggers {
+  font-size:11px; color:var(--text-muted); padding-top:10px;
+  border-top:1px dashed var(--border); margin-top:8px;
+}
+.movement-card .triggers strong { color:var(--text-primary); font-weight:600; }
+
+/* Inclusions list */
+.inc-list { list-style:none; margin-top:8px; }
+.inc-list li {
+  padding:9px 0; border-bottom:1px dashed var(--border);
+  font-size:13px; color:var(--text-secondary);
+  display:flex; gap:12px; align-items:flex-start;
+}
+.inc-list li:last-child { border-bottom:none; }
+.inc-list .check {
+  width:16px; height:16px; border-radius:50%; flex-shrink:0; margin-top:3px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:10px; font-weight:700; color:#fff;
+}
+.lifelong-feature .inc-list .check { background:var(--lifelong); }
+.inc-list strong { color:var(--text-primary); font-weight:600; }
+
+/* Principles */
+.principles-block {
+  background:linear-gradient(135deg, rgba(13,148,136,0.04), rgba(13,148,136,0.01));
+  border:1px solid rgba(13,148,136,0.2);
+  border-radius:16px; padding:36px;
+}
+.principles-block h3 {
+  font-family:'Playfair Display',serif; font-size:22px; font-weight:600; color:var(--hold);
+  margin-bottom:8px;
+}
+.principles-block .pb-desc { font-size:13px; color:var(--text-secondary); margin-bottom:20px; }
+.principles-grid {
+  display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:8px;
+}
+@media (max-width:780px) { .principles-grid { grid-template-columns:1fr; } }
+.principle-card {
+  background:rgba(255,255,255,0.6); border:1px solid var(--border);
+  border-radius:10px; padding:20px;
+}
+.principle-card .pr-num {
+  font-family:'Playfair Display',serif; font-size:24px; font-weight:700;
+  color:var(--hold); margin-bottom:6px; line-height:1;
+}
+.principle-card h5 {
+  font-family:'Playfair Display',serif; font-size:15px; font-weight:600; margin-bottom:8px;
+}
+.principle-card p { font-size:13px; color:var(--text-secondary); line-height:1.65; }
+
+.spacer { height:40px; }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-inner">
+      <div>
+        <h1>Continuing Care — v4.3</h1>
+        <div class="subtitle">Final · Mendi data layer integrated · Hub allocation aligned to Pricing Model v1.3</div>
+      </div>
+      <div class="badge">Final · Ready for Pilot</div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Executive summary -->
+    <div class="exec-summary">
+      <div class="es-tag">Executive Summary</div>
+      <h2>The model in one paragraph</h2>
+      <p>v4.3 restructures Continuing Care around a single goal: <strong>families stay 5–15 years across the child's developmental arc</strong>. Three transient Active Care tiers (Hold, Progress, Accelerate) handle active treatment over 6–18 months. One perpetual Lifelong tier ($449/mo) handles the years afterward, with a Mendi-powered monthly Developmental Snapshot, milestone protocol pivots at ages 5/7/10/12, and frictionless re-entry to Active Care if anything changes. The Mendi headband (delivered in every intensive kit, family-owned) provides weekly fNIRS data that flows through every CC tier — turning the "what am I paying for" question into "I can see my child's brain getting better."</p>
+      <p>Laser is family-owned post-intensive (no lease). Supplements bundled at every tier. Lab retesting billed separately on clinical indication. The model wins not by extracting more from each family in early years, but by simply not losing them at month 24. Realistic 10-year LTV ranges from <strong>$41K (budget-conscious)</strong> to <strong>$83K (all-in)</strong>, vs v3's 24-month maximums of $35K–$71K.</p>
+
+      <div class="exec-stats">
+        <div class="exec-stat">
+          <div class="es-label">Active Care tiers</div>
+          <div class="es-value">$999 / $1,800 / $2,500</div>
+          <div class="es-sub">Hold · Progress · Accelerate</div>
+        </div>
+        <div class="exec-stat">
+          <div class="es-label">Lifelong destination</div>
+          <div class="es-value">$449 / mo</div>
+          <div class="es-sub">graduate-only · perpetual</div>
+        </div>
+        <div class="exec-stat">
+          <div class="es-label">Realistic 10-yr LTV</div>
+          <div class="es-value">$41K – $83K</div>
+          <div class="es-sub">across family paths · 75% Lifelong retention</div>
+        </div>
+        <div class="exec-stat">
+          <div class="es-label">Active Care margins</div>
+          <div class="es-value">69% – 74%</div>
+          <div class="es-sub">Lifelong: 64%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frame block -->
+    <div class="frame-block">
+      <div class="section-label" style="color:var(--accent);">The Reframe</div>
+      <h2>Two products, four tiers, one journey</h2>
+      <p>v3 priced Continuing Care as "lighter active treatment" — three tiers of supervised laser hours. With the new parent-operable lasers, supervision is gone, and the frame the family was buying ("how many hours of clinician time per month") is obsolete. v4.2 prices around two questions families are actually asking: <strong>Where is my child going?</strong> and <strong>How much of this can we run on our own?</strong></p>
+      <p>The structural innovation is splitting the offering into two distinct products with different economics:</p>
+
+      <div class="axes-grid">
+        <div class="axis-card">
+          <div class="axis-label">Product 1 · Active Care</div>
+          <h3>Hold · Progress · Accelerate</h3>
+          <p>Three transient tiers families pass through during active treatment. Typical dwell 6–18 months total. Chosen at Week 12 re-eval, re-tiered quarterly. Default trajectory is downward — toward Lifelong. High margins (67–72%) over a short window.</p>
+        </div>
+        <div class="axis-card">
+          <div class="axis-label">Product 2 · Lifelong Membership</div>
+          <h3>Lifelong</h3>
+          <p>The destination. Not sold directly — families graduate into it from Active Care. $449/mo, light-touch but with substance: Mendi-powered monthly snapshot, milestone-triggered protocol updates, frictionless emergency upgrade. Lower margin (64%) over many years.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Journey -->
+    <div class="journey-block">
+      <div class="section-label">The Customer Journey</div>
+      <h3>Five stations. One path.</h3>
+      <p class="block-desc">Every family enters through the intensive, passes through 1–3 Active Care tiers, and graduates to Lifelong. Lifelong is the win condition — not "leaving the program," but the end state the whole journey is designed to produce.</p>
+
+      <div class="journey-flow">
+        <div class="journey-step intensive">
+          <div class="js-tag">Stage 1</div>
+          <div class="js-name">Intensive</div>
+          <div class="js-duration">12 weeks · onboarding</div>
+          <div class="js-price">$9.5K – $19K</div>
+          <div class="js-desc">Diagnostic, prescription, kit + laser delivered, parent training. Single payment. Ends with Week 12 re-eval that determines first Active Care tier.</div>
+        </div>
+        <div class="journey-step acc-care">
+          <div class="js-tag">Stage 2 · Optional</div>
+          <div class="js-name">Accelerate</div>
+          <div class="js-duration">3–12 months</div>
+          <div class="js-price">$2,500 / mo</div>
+          <div class="js-desc">Complex cases or maximum-cadence families only. Profile B/E/F, post-flare PANS, regional rebuild. Most families skip this stage.</div>
+        </div>
+        <div class="journey-step prog-care">
+          <div class="js-tag">Stage 3 · Typical</div>
+          <div class="js-name">Progress</div>
+          <div class="js-duration">6–12 months</div>
+          <div class="js-price">$1,800 / mo</div>
+          <div class="js-desc">Standard active-gain phase. Biweekly protocol modification, twice-weekly concierge. Most families spend 6–9 months here before stepping down.</div>
+        </div>
+        <div class="journey-step hold-care">
+          <div class="js-tag">Stage 4 · Bridge</div>
+          <div class="js-name">Hold</div>
+          <div class="js-duration">3–6 months</div>
+          <div class="js-price">$999 / mo</div>
+          <div class="js-desc">Bridge between active treatment and Lifelong. Monthly clinical, weekly concierge. Confirms the gains have stuck before stepping down.</div>
+        </div>
+        <div class="journey-step lifelong">
+          <div class="js-tag">Stage 5 · Destination</div>
+          <div class="js-name">Lifelong</div>
+          <div class="js-duration">Years · perpetual</div>
+          <div class="js-price">$449 / mo</div>
+          <div class="js-desc">The endgame. Monthly developmental snapshot, milestone pivots, supplements + Hub continuous. Frictionless step-up if anything changes.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Care -->
+    <div class="section-header-band">
+      <div class="left">
+        <div class="section-label">Active Care</div>
+        <div class="section-title">Three transient tiers</div>
+      </div>
+      <div class="right">Chosen at Week 12 re-eval · re-tiered quarterly</div>
+    </div>
+    <p class="section-desc">Where the clinical work happens. Families enter at Progress or Accelerate based on case complexity, then step down through Hold on their way to Lifelong. Supplements + Hub bundled at all three tiers; lab retesting billed separately on clinical indication.</p>
+
+    <div class="summary-grid">
+
+      <div class="summary-card hold">
+        <div class="tier-label">Tier 1 · Family-Led</div>
+        <div class="tier-name">Hold</div>
+        <div class="tier-tag">"Locking in gains"</div>
+        <div class="price">$999<span style="font-size:18px;color:var(--text-muted);font-weight:500;">/mo</span></div>
+        <div class="price-sub">74% margin · COGS $261</div>
+        <div class="divider"></div>
+        <div class="stat-row"><span class="label">OT/PT clinical</span><span class="value">1.5 hrs/mo</span></div>
+        <div class="stat-row"><span class="label">Concierge contact</span><span class="value">3 hrs/mo</span></div>
+        <div class="stat-row"><span class="label">MD oversight</span><span class="value">0.25 hrs/mo</span></div>
+        <div class="stat-row"><span class="label">Mendi review</span><span class="value">Monthly chart</span></div>
+        <div class="stat-row"><span class="label">Protocol reset</span><span class="value">Every 4 weeks</span></div>
+        <div class="stat-row"><span class="label">Supplements</span><span class="value">Included</span></div>
+        <div class="who-for">Bridge tier — confirms gains have stabilized before stepping down to Lifelong cadence. Typical dwell: 3-6 months.</div>
+      </div>
+
+      <div class="summary-card progress">
+        <div class="tier-label">Tier 2 · Co-Piloted</div>
+        <div class="tier-name">Progress</div>
+        <div class="tier-tag">"Continuing active gains"</div>
+        <div class="price">$1,800<span style="font-size:18px;color:var(--text-muted);font-weight:500;">/mo</span></div>
+        <div class="price-sub">74% margin · COGS $460</div>
+        <div class="divider"></div>
+        <div class="stat-row"><span class="label">OT/PT clinical</span><span class="value">3 hrs/mo</span></div>
+        <div class="stat-row"><span class="label">Concierge contact</span><span class="value">6 hrs/mo</span></div>
+        <div class="stat-row"><span class="label">MD oversight</span><span class="value">0.75 hrs/mo</span></div>
+        <div class="stat-row"><span class="label">Mendi review</span><span class="value">Bi-weekly clinical</span></div>
+        <div class="stat-row"><span class="label">Protocol reset</span><span class="value">Every 2 weeks</span></div>
+        <div class="stat-row"><span class="label">Supplements</span><span class="value">Included</span></div>
+        <div class="who-for">The default landing tier post-intensive. Active gain phase, prescription evolving regularly. Typical dwell: 6-12 months.</div>
+      </div>
+
+      <div class="summary-card accelerate">
+        <div class="tier-label">Tier 3 · Concierge-Led</div>
+        <div class="tier-name">Accelerate</div>
+        <div class="tier-tag">"Maximum push"</div>
+        <div class="price">$2,500<span style="font-size:18px;color:var(--text-muted);font-weight:500;">/mo</span></div>
+        <div class="price-sub">69% margin · COGS $780</div>
+        <div class="divider"></div>
+        <div class="stat-row"><span class="label">OT/PT clinical</span><span class="value">6 hrs/mo</span></div>
+        <div class="stat-row"><span class="label">Concierge contact</span><span class="value">8 hrs/mo</span></div>
+        <div class="stat-row"><span class="label">MD oversight</span><span class="value">1.5 hrs/mo</span></div>
+        <div class="stat-row"><span class="label">Mendi review</span><span class="value">Weekly + concierge live</span></div>
+        <div class="stat-row"><span class="label">Protocol reset</span><span class="value">Weekly</span></div>
+        <div class="stat-row"><span class="label">Supplements</span><span class="value">Included</span></div>
+        <div class="who-for">Complex cases, maximum-cadence families. Profile B/E/F, post-flare PANS, regional rebuild. Typical dwell: 3-12 months.</div>
+      </div>
+
+    </div>
+
+    <!-- Hold detail -->
+    <div class="tier-detail hold">
+      <div class="tier-detail-header">
+        <div>
+          <div class="tier-mini-label">Active Care · Tier 1 · Family-Led</div>
+          <h2>Hold</h2>
+        </div>
+        <div style="text-align:right;">
+          <div class="price-tag">$999<span style="font-size:16px;color:var(--text-muted);">/mo</span></div>
+          <div class="price-tag-sub">monthly subscription</div>
+        </div>
+      </div>
+      <div class="tier-detail-sub">"We've stabilized. Help us lock in the gains and step us down to Lifelong."</div>
+
+      <div class="detail-grid">
+        <div class="detail-section">
+          <h3>Monthly cadence</h3>
+          <table class="data-table">
+            <tr><th>Component</th><th>Frequency</th><th class="num">Hrs/mo</th></tr>
+            <tr class="row-highlight"><td>OT/PT Protocol Review</td><td>Every 4 weeks</td><td class="num">1.5</td></tr>
+            <tr class="row-highlight"><td>Concierge Sync</td><td>Weekly · 30 min</td><td class="num">2.0</td></tr>
+            <tr class="row-highlight"><td>Concierge Async</td><td>Hub messaging, voice notes</td><td class="num">1.0</td></tr>
+            <tr><td>MD Quarterly Review</td><td>Every 3 months</td><td class="num">0.25</td></tr>
+            <tr><td>Mendi Trend Review</td><td>Monthly · folded into OT/PT</td><td class="num">absorbed</td></tr>
+            <tr><td>Hub Access</td><td>Daily</td><td class="num">—</td></tr>
+            <tr class="row-total"><td>Total clinical contact</td><td></td><td class="num">4.75</td></tr>
+          </table>
+        </div>
+
+        <div class="detail-section">
+          <h3>Cost structure</h3>
+          <table class="data-table">
+            <tr><th>Line</th><th class="num">Monthly</th></tr>
+            <tr><td>OT/PT (1.5 × $62.50)</td><td class="num">$93.75</td></tr>
+            <tr><td>Concierge (3 × $10)</td><td class="num">$30.00</td></tr>
+            <tr><td>MD (0.25 × $150)</td><td class="num">$37.50</td></tr>
+            <tr><td>NeuroSage Hub</td><td class="num">$50.00</td></tr>
+            <tr><td>Supplements (cost basis)</td><td class="num">$50.00</td></tr>
+            <tr class="row-total"><td>Total monthly COGS</td><td class="num">$261.25</td></tr>
+          </table>
+          <div class="margin-bar">
+            <div class="cogs" style="width:26.1%;">COGS $261</div>
+            <div class="profit" style="flex:1;">Profit $738 (74%)</div>
+          </div>
+          <div class="margin-summary">
+            <span>Monthly revenue: $999</span>
+            <span class="margin-pct">Gross margin: 74%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress detail -->
+    <div class="tier-detail progress">
+      <div class="tier-detail-header">
+        <div>
+          <div class="tier-mini-label">Active Care · Tier 2 · Co-Piloted</div>
+          <h2>Progress</h2>
+        </div>
+        <div style="text-align:right;">
+          <div class="price-tag">$1,800<span style="font-size:16px;color:var(--text-muted);">/mo</span></div>
+          <div class="price-tag-sub">monthly subscription</div>
+        </div>
+      </div>
+      <div class="tier-detail-sub">"My child is still climbing. I want a clinical partner adjusting the protocol as she changes."</div>
+
+      <div class="detail-grid">
+        <div class="detail-section">
+          <h3>Monthly cadence</h3>
+          <table class="data-table">
+            <tr><th>Component</th><th>Frequency</th><th class="num">Hrs/mo</th></tr>
+            <tr class="row-highlight"><td>OT/PT Protocol Modification</td><td>Biweekly · 60 min sync + async</td><td class="num">3.0</td></tr>
+            <tr class="row-highlight"><td>Concierge Sync</td><td>2× / week · 30 min</td><td class="num">4.0</td></tr>
+            <tr class="row-highlight"><td>Concierge Async</td><td>Hub messaging, voice notes</td><td class="num">2.0</td></tr>
+            <tr><td>MD Review</td><td>Monthly</td><td class="num">0.75</td></tr>
+            <tr><td>Mendi Trend Review</td><td>Bi-weekly · drives protocol adjustments</td><td class="num">absorbed</td></tr>
+            <tr><td>Hub Access</td><td>Daily</td><td class="num">—</td></tr>
+            <tr class="row-total"><td>Total clinical contact</td><td></td><td class="num">9.75</td></tr>
+          </table>
+        </div>
+
+        <div class="detail-section">
+          <h3>Cost structure</h3>
+          <table class="data-table">
+            <tr><th>Line</th><th class="num">Monthly</th></tr>
+            <tr><td>OT/PT (3 × $62.50)</td><td class="num">$187.50</td></tr>
+            <tr><td>Concierge (6 × $10)</td><td class="num">$60.00</td></tr>
+            <tr><td>MD (0.75 × $150)</td><td class="num">$112.50</td></tr>
+            <tr><td>NeuroSage Hub</td><td class="num">$50.00</td></tr>
+            <tr><td>Supplements (cost basis)</td><td class="num">$50.00</td></tr>
+            <tr class="row-total"><td>Total monthly COGS</td><td class="num">$460.00</td></tr>
+          </table>
+          <div class="margin-bar">
+            <div class="cogs" style="width:25.6%;">COGS $460</div>
+            <div class="profit" style="flex:1;">Profit $1,340 (74%)</div>
+          </div>
+          <div class="margin-summary">
+            <span>Monthly revenue: $1,800</span>
+            <span class="margin-pct">Gross margin: 74%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accelerate detail -->
+    <div class="tier-detail accelerate">
+      <div class="tier-detail-header">
+        <div>
+          <div class="tier-mini-label">Active Care · Tier 3 · Concierge-Led</div>
+          <h2>Accelerate</h2>
+        </div>
+        <div style="text-align:right;">
+          <div class="price-tag">$2,500<span style="font-size:16px;color:var(--text-muted);">/mo</span></div>
+          <div class="price-tag-sub">monthly subscription</div>
+        </div>
+      </div>
+      <div class="tier-detail-sub">"This is complex. We need maximum cadence, frequent MD eyes, your team driving."</div>
+
+      <div class="detail-grid">
+        <div class="detail-section">
+          <h3>Monthly cadence</h3>
+          <table class="data-table">
+            <tr><th>Component</th><th>Frequency</th><th class="num">Hrs/mo</th></tr>
+            <tr class="row-highlight"><td>OT/PT Protocol Modification</td><td>Weekly · 60 min sync + async</td><td class="num">6.0</td></tr>
+            <tr class="row-highlight"><td>Concierge Sync</td><td>2× / week · 30 min</td><td class="num">4.0</td></tr>
+            <tr class="row-highlight"><td>Concierge Async + Priority</td><td>Same-day response</td><td class="num">4.0</td></tr>
+            <tr><td>MD Review + Written Report</td><td>2× / month</td><td class="num">1.5</td></tr>
+            <tr><td>Mendi Live-Review</td><td>Weekly + concierge live during sessions</td><td class="num">absorbed</td></tr>
+            <tr><td>Hub Access</td><td>Daily, priority</td><td class="num">—</td></tr>
+            <tr class="row-total"><td>Total clinical contact</td><td></td><td class="num">15.5</td></tr>
+          </table>
+        </div>
+
+        <div class="detail-section">
+          <h3>Cost structure</h3>
+          <table class="data-table">
+            <tr><th>Line</th><th class="num">Monthly</th></tr>
+            <tr><td>OT/PT (6 × $62.50)</td><td class="num">$375.00</td></tr>
+            <tr><td>Concierge (8 × $10)</td><td class="num">$80.00</td></tr>
+            <tr><td>MD (1.5 × $150)</td><td class="num">$225.00</td></tr>
+            <tr><td>NeuroSage Hub</td><td class="num">$50.00</td></tr>
+            <tr><td>Supplements (cost basis)</td><td class="num">$50.00</td></tr>
+            <tr class="row-total"><td>Total monthly COGS</td><td class="num">$780.00</td></tr>
+          </table>
+          <div class="margin-bar">
+            <div class="cogs" style="width:31.2%;">COGS $780</div>
+            <div class="profit" style="flex:1;">Profit $1,720 (69%)</div>
+          </div>
+          <div class="margin-summary">
+            <span>Monthly revenue: $2,500</span>
+            <span class="margin-pct">Gross margin: 69%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <!-- ============== LIFELONG ============== -->
+    <div class="lifelong-feature">
+      <div class="ll-tag">Membership · Perpetual · Graduate-Only</div>
+      <h2>Lifelong</h2>
+      <div class="ll-philosophy">"The relationship that doesn't end when treatment does. We grow with your child."</div>
+
+      <div class="ll-price-block">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;">
+          <div>
+            <div class="ll-price">$449<span style="font-size:18px;color:var(--text-muted);font-weight:500;">/mo</span></div>
+            <div class="ll-price-sub">monthly subscription · perpetual · earned, never sold direct</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:14px;color:var(--text-secondary);">Monthly COGS: $161</div>
+            <div style="font-size:13px;color:var(--lifelong);font-weight:700;margin-top:4px;">64% margin · $288/mo profit</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif; font-size:22px; font-weight:600; margin-bottom:16px;">The two features that hold a family for years</h3>
+      <p style="font-size:13px; color:var(--text-secondary); line-height:1.7; margin-bottom:24px; max-width:920px;">A quarterly OT/PT call alone won't sustain a $449/mo subscription for a decade. Two features carry the relationship: a Mendi-powered monthly engagement moment that prevents the "what am I paying for" drift, and milestone-triggered protocol pivots that make the membership feel actively responsive to the child's growth.</p>
+
+      <div class="ll-features-grid">
+
+        <div class="ll-feature-card flagship">
+          <div class="lf-tag">Monthly Engagement · Mendi-powered</div>
+          <h4>Developmental Snapshot</h4>
+          <p>Every month, the parent's Mendi data (collected weekly, family-owned headband from intensive) is paired with a 5-minute Hub form covering sleep, focus, regulation, behavior, motor, social, and academic domains. Within 24 hours, they receive a personalized 1-page note: <em>here's your child's brain trend this month, here's what to watch at this age, here's what's developmentally on-track, and one targeted Hub exercise to emphasize next.</em> The fNIRS trend line is the thing parents stare at and screenshot to grandparents — objective proof their child's brain is changing.</p>
+          <div class="lf-mechanic">
+            <strong>How it stays cheap:</strong> 90% of snapshots use a Kyle-curated template library indexed by age × profile × Mendi-trend-pattern. Concierge personalizes (~10 min/snapshot, $1.67 cost). 10% flagged for MD review (~1 min averaged across all = $2.50). Total: ~$4/mo of new COGS for the single most important retention feature. <strong>The Mendi data is the moat:</strong> no other developmental program can show a parent objective weekly brain data alongside their qualitative observations.
+          </div>
+        </div>
+
+        <div class="ll-feature-card flagship">
+          <div class="lf-tag">Long-Term Hook</div>
+          <h4>Developmental Milestone Pivots</h4>
+          <p>The protocol auto-evolves at meaningful developmental transitions: ages 5, 7, 10, and 12 — plus ad-hoc triggers (puberty onset, school transitions, new diagnosis at any age). Concierge proactively reaches out 2 weeks before each milestone: "Your daughter just turned 7 — here's what we're going to focus on now, and here's what your Mendi data has been showing us." OT/PT delivers a 60-min protocol re-design call. The membership feels alive across years, not stale.</p>
+          <div class="lf-mechanic">
+            <strong>Cadence:</strong> ~0.5 milestones/year average per family. <strong>Cost:</strong> 60-min OT/PT ($62.50) + 30-min concierge ($5) per milestone, amortized to ~$3/mo across the membership population.
+          </div>
+        </div>
+
+        <div class="ll-feature-card">
+          <div class="lf-tag">Insurance Value</div>
+          <h4>Frictionless Emergency Upgrade</h4>
+          <p>Flare, regression, or new diagnosis? Step back into Progress or Accelerate same-day with no re-onboarding fee, no waitlist, no diagnostic restart. The clinical record is preserved; the team picks up where they left off. The Mendi data trail also gives the team an immediate "what changed" view — flares often show in the fNIRS signal before the parent notices behavioral symptoms.</p>
+          <div class="lf-mechanic">
+            <strong>Operational requirement:</strong> Same-day intake script, MD on-call window, and rapid-response kit replenishment. Without this, Lifelong is just "lighter Hold." With it, Lifelong is real insurance.
+          </div>
+        </div>
+
+        <div class="ll-feature-card">
+          <div class="lf-tag">Retention</div>
+          <h4>Pause &amp; Reactivation Policy</h4>
+          <p>Cancel anytime, no fee. Hub data and Mendi history preserved for 12 months. Return within that window at original locked-in rate, no re-onboarding required. Life happens — moves, finances, family events. A graceful exit pathway is way better than a churned customer; many families come back within 6 months when life settles.</p>
+          <div class="lf-mechanic">
+            <strong>Why this matters:</strong> Removes the psychological cost of cancellation. Families pause instead of churning permanently. Roughly half of paused families reactivate within 12 months based on SaaS benchmarks.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="ll-grid">
+
+        <div class="ll-section">
+          <h3>Monthly cadence</h3>
+          <table class="data-table">
+            <tr><th>Component</th><th>Frequency</th><th class="num">Hrs/mo</th></tr>
+            <tr class="row-highlight"><td>OT/PT Protocol Touchpoint</td><td>Quarterly · 60 min + async</td><td class="num">0.5</td></tr>
+            <tr class="row-highlight"><td>Developmental Snapshot</td><td>Monthly · Mendi-paired + concierge note</td><td class="num">~0.2</td></tr>
+            <tr class="row-highlight"><td>Concierge Check-in</td><td>Monthly · 30 min</td><td class="num">1.0</td></tr>
+            <tr><td>Mendi Self-Logging</td><td>Weekly · parent-driven</td><td class="num">family</td></tr>
+            <tr><td>MD Annual Review + ATEC</td><td>Yearly</td><td class="num">~0.08</td></tr>
+            <tr><td>Milestone Pivot</td><td>Ages 5/7/10/12 + ad-hoc</td><td class="num">amortized</td></tr>
+            <tr><td>Hub Access</td><td>Daily</td><td class="num">—</td></tr>
+            <tr class="row-total"><td>Total clinical contact</td><td></td><td class="num">~1.8</td></tr>
+          </table>
+        </div>
+
+        <div class="ll-section">
+          <h3>Cost structure</h3>
+          <table class="data-table">
+            <tr><th>Line</th><th class="num">Monthly</th></tr>
+            <tr><td>OT/PT (0.5 × $62.50)</td><td class="num">$31.25</td></tr>
+            <tr><td>Concierge (1 × $10)</td><td class="num">$10.00</td></tr>
+            <tr><td>MD (0.08 × $150)</td><td class="num">$12.50</td></tr>
+            <tr><td>Snapshot delivery (concierge + MD)</td><td class="num">$4.00</td></tr>
+            <tr><td>Milestone pivots (amortized)</td><td class="num">$3.00</td></tr>
+            <tr><td>NeuroSage Hub</td><td class="num">$50.00</td></tr>
+            <tr><td>Supplements (cost basis)</td><td class="num">$50.00</td></tr>
+            <tr class="row-total"><td>Total monthly COGS</td><td class="num">$160.75</td></tr>
+          </table>
+          <div class="margin-bar">
+            <div class="cogs" style="width:35.8%;">COGS $161</div>
+            <div class="profit" style="flex:1;">Profit $288 (64%)</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:36px;">
+        <h3 style="font-family:'Playfair Display',serif; font-size:20px; font-weight:600; margin-bottom:14px;">What's included</h3>
+        <ul class="inc-list">
+          <li><span class="check">✓</span><div><strong>Mendi headband data layer</strong> — family keeps the device from intensive, logs weekly. The fNIRS trend line becomes the spine of every monthly snapshot, OT/PT review, and annual report.</div></li>
+          <li><span class="check">✓</span><div><strong>Quarterly OT/PT touchpoint</strong> — 60-min sync + async video review every 3 months, anchored on Mendi trend + parent-reported observations.</div></li>
+          <li><span class="check">✓</span><div><strong>Monthly Developmental Snapshot</strong> — Mendi data + 5-min Hub form in, personalized 1-page note out. The thing that keeps the membership feeling alive month-to-month.</div></li>
+          <li><span class="check">✓</span><div><strong>Developmental Milestone Pivots</strong> — protocol auto-evolves at ages 5/7/10/12 and at ad-hoc triggers. Proactive concierge outreach + OT/PT redesign.</div></li>
+          <li><span class="check">✓</span><div><strong>Monthly concierge check-in</strong> — 30-min sync plus async messaging through Hub.</div></li>
+          <li><span class="check">✓</span><div><strong>Annual MD review + ATEC re-test</strong> — yearly outcome tracking with Mendi year-over-year comparison and written summary.</div></li>
+          <li><span class="check">✓</span><div><strong>Frictionless emergency upgrade</strong> — same-day re-entry to Active Care, no re-onboarding fee.</div></li>
+          <li><span class="check">✓</span><div><strong>Pause &amp; reactivation policy</strong> — cancel anytime, return within 12 months at locked rate.</div></li>
+          <li><span class="check">✓</span><div><strong>Supplements auto-shipped quarterly</strong> + <strong>full Hub access</strong>.</div></li>
+          <li><span class="check">✓</span><div><strong>Sibling add-on available</strong> — $199/mo for Hub + supplements + concierge for additional children, no clinical work.</div></li>
+        </ul>
+      </div>
+
+      <div style="margin-top:32px; padding:24px; background:rgba(255,255,255,0.7); border:1px solid var(--lifelong-border); border-radius:12px;">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:var(--lifelong); font-weight:700; margin-bottom:8px;">The strategic point</div>
+        <p style="font-size:13px; color:var(--text-secondary); line-height:1.7;">Lifelong isn't priced for margin — it's priced for <em>duration</em>. A family at $449/mo for 8 years generates $43K perfect-retention; ~$19K at realistic 75% annual retention. Both materially exceed v3's "month 24 and gone." The membership wins by being so easy to keep that even modest life-event churn doesn't break the model — and by having three features (Mendi data, monthly Snapshot, Milestones) that give the family objective evidence of value through the years when nothing is wrong. The Mendi data layer is what makes this defensible against any competitor who tries to copy the structure: nobody else can show parents weekly fNIRS data alongside their child's developmental trajectory.</p>
+      </div>
+    </div>
+
+    <!-- ============== LTV ============== -->
+    <div class="ltv-block">
+      <div class="section-label" style="color:var(--lifelong);">The Big Picture</div>
+      <h3>Lifetime value across the full journey</h3>
+      <p class="block-desc">Three family paths, two retention scenarios. Best-case assumes 100% retention through the 10-year window. Realistic-case applies 75% annual retention to the Lifelong portion (consistent with high-engagement SaaS benchmarks). Worst-case at 50% annual retention is shown last as the floor — even there, the model exceeds v3's 24-month maximum.</p>
+
+      <div class="ltv-grid">
+
+        <div class="ltv-card">
+          <div class="ltv-label">Budget-Conscious</div>
+          <h4>Foundation → Lifelong</h4>
+          <div class="ltv-row"><span>Foundation intensive</span><span class="num">$9,500</span></div>
+          <div class="ltv-row"><span>Progress · 6 mo</span><span class="num">$10,800</span></div>
+          <div class="ltv-row"><span>Hold · 3 mo</span><span class="num">$2,997</span></div>
+          <div class="ltv-row"><span>Lifelong · 8 yrs (best)</span><span class="num">$43,104</span></div>
+          <div class="ltv-totals">
+            <div>
+              <div class="ltv-total-label">10-yr · best</div>
+              <div class="ltv-total-value">$66,401</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="ltv-total-label">10-yr · realistic</div>
+              <div class="ltv-total-value">$41,392</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ltv-card" style="border:2px solid var(--lifelong);">
+          <div class="ltv-label">Typical Family</div>
+          <h4>Accelerated → Lifelong</h4>
+          <div class="ltv-row"><span>Accelerated intensive</span><span class="num">$14,000</span></div>
+          <div class="ltv-row"><span>Progress · 9 mo</span><span class="num">$16,200</span></div>
+          <div class="ltv-row"><span>Hold · 6 mo</span><span class="num">$5,994</span></div>
+          <div class="ltv-row"><span>Lifelong · 7.5 yrs (best)</span><span class="num">$40,410</span></div>
+          <div class="ltv-totals">
+            <div>
+              <div class="ltv-total-label">10-yr · best</div>
+              <div class="ltv-total-value">$76,604</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="ltv-total-label">10-yr · realistic</div>
+              <div class="ltv-total-value">$54,000</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ltv-card">
+          <div class="ltv-label">All-In Family</div>
+          <h4>Immersive → Lifelong</h4>
+          <div class="ltv-row"><span>Immersive intensive</span><span class="num">$19,000</span></div>
+          <div class="ltv-row"><span>Accelerate · 12 mo</span><span class="num">$30,000</span></div>
+          <div class="ltv-row"><span>Progress · 6 mo</span><span class="num">$10,800</span></div>
+          <div class="ltv-row"><span>Hold · 6 mo</span><span class="num">$5,994</span></div>
+          <div class="ltv-row"><span>Lifelong · 6.75 yrs (best)</span><span class="num">$36,369</span></div>
+          <div class="ltv-totals">
+            <div>
+              <div class="ltv-total-label">10-yr · best</div>
+              <div class="ltv-total-value">$102,163</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="ltv-total-label">10-yr · realistic</div>
+              <div class="ltv-total-value">$82,803</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="stress-block">
+        <h4>v3 vs. v4.2 — head-to-head</h4>
+        <p class="sb-desc">Even on realistic retention assumptions (75% annual on Lifelong), v4.2 delivers a meaningful LTV uplift over v3 across all three family paths. The budget-conscious path is where the model's structural edge shows up most — that family was the most likely to churn at month 24 in v3.</p>
+        <table class="comp-table">
+          <tr>
+            <th>Family path</th>
+            <th>v3 · 24-mo max</th>
+            <th>v4.2 · realistic 10-yr</th>
+            <th>v4.2 · best 10-yr</th>
+            <th>Realistic uplift</th>
+          </tr>
+          <tr>
+            <td class="row-label">Budget-Conscious</td>
+            <td>$34,700</td>
+            <td>$41,392</td>
+            <td>$66,401</td>
+            <td style="color:var(--lifelong);font-weight:700;">+19%</td>
+          </tr>
+          <tr>
+            <td class="row-label">Typical Family</td>
+            <td>$51,800</td>
+            <td>$53,978</td>
+            <td>$76,604</td>
+            <td style="color:var(--lifelong);font-weight:700;">+4%</td>
+          </tr>
+          <tr>
+            <td class="row-label">All-In Family</td>
+            <td>$71,000</td>
+            <td>$82,803</td>
+            <td>$102,163</td>
+            <td style="color:var(--lifelong);font-weight:700;">+17%</td>
+          </tr>
+        </table>
+        <p style="font-size:12px; color:var(--text-muted); margin-top:14px; line-height:1.6;"><strong>Reading this honestly:</strong> the realistic-retention uplift on Typical Family is modest (+4%). The model's value isn't that it extracts dramatically more revenue per family — it's that it keeps families in the system through years 3-10 instead of losing them at month 24, and that long-tenure families generate brand-defining word-of-mouth. The +19% on Budget-Conscious is the real signal: families who would have churned out of v3 entirely now have a path to long-term relationship.</p>
+      </div>
+    </div>
+
+    <!-- ============== TIER MOVEMENT ============== -->
+    <div class="comparison-block">
+      <div class="section-label">Tier Movement</div>
+      <h3>How families flow through the journey</h3>
+      <p class="block-desc">Re-tiering is the engine. Each movement has explicit triggers so concierge isn't making subjective calls.</p>
+
+      <div class="movement-grid">
+
+        <div class="movement-card up">
+          <div class="mv-label">↑ Up-Tier</div>
+          <h5>Stalling, Plateau, or Flare</h5>
+          <p>Two consecutive ATEC scores flat or declining; OT/PT flags protocol-cadence mismatch; or acute event (flare, regression, new diagnosis).</p>
+          <div class="triggers">
+            <strong>Triggers:</strong> Quarterly outcome review (Active Care), monthly snapshot flag (Lifelong), or family-initiated. Concierge frames as "the protocol needs more cadence right now."
+          </div>
+        </div>
+
+        <div class="movement-card steady">
+          <div class="mv-label">→ Stay In Tier</div>
+          <h5>Continued Active Gain</h5>
+          <p>Child climbing at expected rate for current tier; protocol cadence matching rate of change; family executing well.</p>
+          <div class="triggers">
+            <strong>Triggers:</strong> The default at quarterly review. No friction, no upsell pressure, no concierge action required.
+          </div>
+        </div>
+
+        <div class="movement-card down">
+          <div class="mv-label">↓ Down-Tier · Graduate</div>
+          <h5>The Celebrated Default</h5>
+          <p>Child has stabilized in current tier for 2 consecutive quarterly reviews; ATEC stable or improving; family reporting reduced active concerns.</p>
+          <div class="triggers">
+            <strong>Triggers:</strong> Quarterly outcome review surfaces stability. Concierge frames as graduation: "We're so happy to step you down — this is what working looks like."
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============== COMPARISON ============== -->
+    <div class="comparison-block">
+      <div class="section-label">Quick Compare</div>
+      <h3>All four tiers, side by side</h3>
+      <p class="block-desc">Sales-facing reference. Active Care tiers chosen at Week 12 re-eval; Lifelong reached only by graduation.</p>
+
+      <table class="comp-table">
+        <tr>
+          <th>&nbsp;</th>
+          <th class="col-accelerate">Accelerate · $2,500/mo</th>
+          <th class="col-progress">Progress · $1,800/mo</th>
+          <th class="col-hold">Hold · $999/mo</th>
+          <th class="col-lifelong">Lifelong · $449/mo</th>
+        </tr>
+
+        <tr class="section-row"><td colspan="5">Position &amp; Duration</td></tr>
+        <tr><td class="row-label">Stage</td><td>Active Care</td><td>Active Care</td><td>Active Care</td><td>Membership</td></tr>
+        <tr><td class="row-label">Typical dwell</td><td>3-12 mo</td><td>6-12 mo</td><td>3-6 mo</td><td>Years (perpetual)</td></tr>
+        <tr><td class="row-label">Result orientation</td><td>Maximum push</td><td>Active gains</td><td>Locking in gains</td><td>Maintenance + safety net</td></tr>
+
+        <tr class="section-row"><td colspan="5">Clinical Contact</td></tr>
+        <tr><td class="row-label">Protocol reset</td><td>Weekly</td><td>Every 2 weeks</td><td>Every 4 weeks</td><td>Quarterly + milestones</td></tr>
+        <tr><td class="row-label">Engagement moment</td><td>Daily</td><td>Twice-weekly</td><td>Weekly concierge</td><td>Monthly snapshot</td></tr>
+        <tr><td class="row-label">Mendi review</td><td>Weekly + concierge live</td><td>Bi-weekly clinical</td><td>Monthly clinical</td><td>Self-log + monthly snapshot</td></tr>
+        <tr><td class="row-label">OT/PT hrs/mo</td><td>6.0</td><td>3.0</td><td>1.5</td><td>0.5 (avg)</td></tr>
+        <tr><td class="row-label">Concierge hrs/mo</td><td>8.0</td><td>6.0</td><td>3.0</td><td>1.0</td></tr>
+        <tr><td class="row-label">MD hrs/mo</td><td>1.5</td><td>0.75</td><td>0.25</td><td>~0.08 (annual)</td></tr>
+
+        <tr class="section-row"><td colspan="5">Inclusions</td></tr>
+        <tr><td class="row-label">Mendi headband</td><td>Family-owned</td><td>Family-owned</td><td>Family-owned</td><td>Family-owned</td></tr>
+        <tr><td class="row-label">Supplements</td><td>Included</td><td>Included</td><td>Included</td><td>Included</td></tr>
+        <tr><td class="row-label">NeuroSage Hub</td><td>Full + priority</td><td>Full</td><td>Full</td><td>Full</td></tr>
+        <tr><td class="row-label">Lab retesting</td><td>Add-on</td><td>Add-on</td><td>Add-on</td><td>Add-on</td></tr>
+        <tr><td class="row-label">Emergency upgrade</td><td>n/a</td><td>n/a</td><td>n/a</td><td>Same-day, no fee</td></tr>
+        <tr><td class="row-label">Pause policy</td><td>n/a</td><td>n/a</td><td>n/a</td><td>12-mo locked rate</td></tr>
+
+        <tr class="section-row"><td colspan="5">Economics</td></tr>
+        <tr><td class="row-label">Monthly COGS</td><td>$780</td><td>$460</td><td>$261</td><td>$161</td></tr>
+        <tr><td class="row-label">Gross margin</td><td>69%</td><td>74%</td><td>74%</td><td>64%</td></tr>
+        <tr><td class="row-label">Monthly profit</td><td>$1,720</td><td>$1,340</td><td>$738</td><td>$288</td></tr>
+      </table>
+    </div>
+
+    <!-- ============== ADD-ONS ============== -->
+    <div class="comparison-block">
+      <div class="section-label">Add-Ons &amp; Modifiers</div>
+      <h3>Off-diagonal modifiers &amp; clinical add-ons</h3>
+      <p class="block-desc">Three modifiers handle families who don't sit on the diagonal of Result × Involvement, plus the lab retesting carve-out and the sibling add-on.</p>
+
+      <div class="addons-grid">
+        <div class="addon-card">
+          <div class="addon-tag">Tier Modifier · Active Care</div>
+          <h4>+MD Intensive</h4>
+          <div class="addon-price">+$400 / mo</div>
+          <p>Bumps protocol cadence and MD touch on top of any Active Care tier. For sophisticated parents handling complex cases who don't want extra concierge hand-holding. Adds 1 weekly OT/PT touch + 1 weekly MD note.</p>
+        </div>
+        <div class="addon-card">
+          <div class="addon-tag">Tier Modifier · Active Care</div>
+          <h4>+High-Touch</h4>
+          <div class="addon-price">+$300 / mo</div>
+          <p>Bumps concierge contact without raising MD or OT/PT. For families who need more accountability and emotional support but don't have a protocol-cadence reason to upgrade tier. Adds 4 hrs/mo concierge.</p>
+        </div>
+        <div class="addon-card">
+          <div class="addon-tag">Lifelong Add-On</div>
+          <h4>Sibling Membership</h4>
+          <div class="addon-price">+$199 / mo</div>
+          <p>For Lifelong members with additional children. Hub access, supplements, monthly concierge check-in, snapshot tool. No active clinical work — siblings access the family ecosystem without a separate intake.</p>
+        </div>
+        <div class="addon-card">
+          <div class="addon-tag">Clinical · Billed Separately</div>
+          <h4>Lab Retesting</h4>
+          <div class="addon-price">$2,300 / panel</div>
+          <p>Full 4-panel lab retest, includes MD interpretation. Triggered by clinical indication (typically every 6 months for Profile B/E/F, on-demand for others). Cost basis $1,100 · 52% margin.</p>
+        </div>
+        <div class="addon-card">
+          <div class="addon-tag">Clinical · Billed Separately</div>
+          <h4>qEEG Re-test</h4>
+          <div class="addon-price">$1,500 / scan</div>
+          <p>For Profile B/E families when biomedical correction stalls neurological progression. Includes Kyle interpretation and protocol revision. Available at any tier including Lifelong.</p>
+        </div>
+        <div class="addon-card">
+          <div class="addon-tag">Lifelong Mechanic</div>
+          <h4>Pause &amp; Reactivate</h4>
+          <div class="addon-price">No fee</div>
+          <p>Cancel anytime, return within 12 months at original rate, no re-onboarding. Built-in retention mechanic — turns life-event churn into pause-and-return rather than permanent loss.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== KEY PRINCIPLES ============== -->
+    <div class="principles-block">
+      <h3>Five principles the model commits to</h3>
+      <p class="pb-desc">These are settled. Departures from them should be deliberate, not drift.</p>
+
+      <div class="principles-grid">
+
+        <div class="principle-card">
+          <div class="pr-num">01</div>
+          <h5>Lifelong is earned, never sold</h5>
+          <p>$449/mo Lifelong is not offered at intake or on the brochure. Every Lifelong member graduates from Active Care, which means they arrive with established trust, established results, and switching cost equal to their child's progress. This is non-negotiable — it's what makes Lifelong sticky.</p>
+        </div>
+
+        <div class="principle-card">
+          <div class="pr-num">02</div>
+          <h5>Down-tier is the win condition</h5>
+          <p>Graduating from Accelerate to Progress, Progress to Hold, Hold to Lifelong is celebrated by the whole clinic — these moves are proof the program works. Concierge framing, parent communication, and quarterly review all push families <em>toward</em> the cheaper-and-stickier tier, not away.</p>
+        </div>
+
+        <div class="principle-card">
+          <div class="pr-num">03</div>
+          <h5>The Mendi-powered Snapshot is non-negotiable</h5>
+          <p>Without a monthly engagement moment, Lifelong erodes into "supplements + Hub" and churns. The Mendi-paired Snapshot is a $4/mo investment that defends the entire $449/mo subscription across years. The fNIRS data is the moat — no competitor program can show parents objective weekly brain data alongside their child's developmental trajectory. Build it well and instrument it from day one.</p>
+        </div>
+
+        <div class="principle-card">
+          <div class="pr-num">04</div>
+          <h5>Emergency upgrade must be frictionless</h5>
+          <p>Same-day re-entry to Active Care from Lifelong, no re-onboarding fee, no diagnostic restart. This is the load-bearing operational requirement — without it, Lifelong is just lighter Hold and doesn't earn its multi-year retention. MD on-call window and rapid kit replenishment are non-optional infrastructure.</p>
+        </div>
+
+        <div class="principle-card">
+          <div class="pr-num">05</div>
+          <h5>Pricing rewards graduation velocity, not dwell time</h5>
+          <p>Hold dropped to $999 (from a $1,200 v4 draft) specifically to reduce friction in stepping families down to Lifelong. The business optimizes for getting families <em>to</em> Lifelong faster, not for keeping them in Active Care longer. Active Care is the funnel; Lifelong is the asset.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>
